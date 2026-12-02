@@ -1,0 +1,12 @@
+REM 02 - Open Críos Website
+REM Opens Safari, then navigates to darthcrios.net.
+DELAY 1500
+GUI SPACE
+DELAY 1000
+STRING Safari
+ENTER
+DELAY 2500
+GUI L
+DELAY 500
+STRING https://darthcrios.net
+ENTER

@@ -1,0 +1,9 @@
+REM 08 - Music Production Mode
+REM Example launcher: opens Ableton Live through Spotlight.
+REM Edit the app name to match your installed DAW.
+DELAY 1500
+GUI SPACE
+DELAY 1000
+STRING Reaper
+DELAY 500
+ENTER

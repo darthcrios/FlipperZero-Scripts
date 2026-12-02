@@ -1,0 +1,10 @@
+REM Script #15 - Guitar Rig 7 Launcher
+REM Flipper Zero Unleashed BadUSB - macOS
+REM Connect Flipper to Mac, then run from Bad USB.
+REM Opens the standalone Guitar Rig 7 application via Spotlight.
+DELAY 1000
+GUI SPACE
+DELAY 700
+STRING Guitar Rig 7
+DELAY 1200
+ENTER

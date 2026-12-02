@@ -1,0 +1,24 @@
+REM ==================================================
+REM 11 - Developer Diagnostics
+REM Platform: macOS
+REM Purpose: Save local, read-only developer diagnostics
+REM Output: Timestamped text report on Desktop
+REM Requires: Unlocked Mac, Terminal, US keyboard layout
+REM ==================================================
+
+REM Wait for macOS to recognize the USB keyboard
+DELAY 2000
+
+REM Launch Terminal through Spotlight
+GUI SPACE
+DELAY 900
+STRING Terminal
+ENTER
+DELAY 3000
+
+REM Write a timestamped report; no sudo or changes
+REM Keep the command on one STRING line for DuckyScript
+STRING report="$HOME/Desktop/dev_diagnostics_$(date +%Y%m%d_%H%M%S).txt"; { echo '=== Developer Diagnostics ==='; date; echo '--- macOS ---'; sw_vers; echo '--- Architecture ---'; uname -m; echo '--- Git ---'; if command -v git >/dev/null 2>&1; then git --version; else echo 'Git not found'; fi; echo '--- Xcode Tools ---'; if xcode-select -p 2>/dev/null; then :; else echo 'Xcode command line tools not configured'; fi; } > "$report" 2>&1; echo "Saved report: $report"
+ENTER
+
+REM End: Terminal displays the saved report path

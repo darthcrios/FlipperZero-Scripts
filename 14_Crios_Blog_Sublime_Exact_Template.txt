@@ -1,0 +1,136 @@
+REM 14 - Crios Blog Template Creator
+REM Mac + Flipper Zero Unleashed BadUSB; US keyboard layout
+REM Opens GitHub Desktop and Sublime Text, then types complete HTML
+DELAY 1500
+GUI SPACE
+DELAY 900
+STRING GitHub Desktop
+ENTER
+DELAY 2500
+GUI SPACE
+DELAY 900
+STRING Sublime Text
+ENTER
+DELAY 2500
+GUI n
+DELAY 900
+REM Disable Sublime automatic indentation for best results
+REM HTML entities preserve accented letters and symbols in browser
+STRING<!DOCTYPE html>
+ENTER
+STRING<html lang="en">
+ENTER
+STRING<head>
+ENTER
+STRING<meta charset="UTF-8" />
+ENTER
+STRING   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+ENTER
+STRING<title>Cr&iacute;os Network | Blog</title>
+ENTER
+STRING<link rel="icon" href="images/favicon-32x32.png" type="image/png">
+ENTER
+STRING<link rel="stylesheet" href="styles.css" />
+ENTER
+STRING<link rel="stylesheet" href="blogstyle.css" />
+ENTER
+STRING   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+ENTER
+STRING </head>
+ENTER
+STRING <body>
+ENTER
+ENTER
+STRING <!-- HEADER -->
+ENTER
+STRING <header class="hero scope-header">
+ENTER
+STRING     <canvas id="scopeCanvas" aria-hidden="true"></canvas>
+ENTER
+ENTER
+STRING     <div class="scope-ui">
+ENTER
+STRING       <div class="brand">
+ENTER
+STRING         <span class="dot"></span>
+ENTER
+STRING         <span class="name"><img src="images/CriosLogo.png" alt ="CriosLogo" height="90px"></span>
+ENTER
+STRING         <span class="tag">OSC // ONLINE</span>
+ENTER
+STRING       </div>
+ENTER
+ENTER
+STRING <nav class="scope-nav" aria-label="Primary">
+ENTER
+STRING   <a href="https://clovermindmusic.com/" data-wave="triangle"><img src="images/favicon.ico" alt="cmlogo" class="nav-logo"></a>
+ENTER
+STRING   <a href="index.html" data-wave="sine">Home</a>
+ENTER
+STRING   <a href="blog.html" data-wave="triangle">Blog</a>
+ENTER
+STRING   <a href="projects.html" data-wave="saw">Projects</a>
+ENTER
+STRING   <a href="https://darthcrios.bandcamp.com/" data-wave="square">Music Store</a>
+ENTER
+STRING </nav>
+ENTER
+ENTER
+ENTER
+STRING     </div>
+ENTER
+STRING   </header>
+ENTER
+ENTER
+STRING <div id="blog">
+ENTER
+STRING     <section class="section-header">
+ENTER
+STRING     <img src="images/BlogsHeader.png" alt="Blogs">
+ENTER
+STRING </section>
+ENTER
+ENTER
+STRING     <div class="blog-post">
+ENTER
+STRING       <h2>Summer of 2026 - Life Updates</h2>
+ENTER
+STRING       <p class="date">July 26th, 2026</p>
+ENTER
+STRING       <p> Wow! where do I begin?. Put Blog Content Here!</p>
+ENTER
+ENTER
+STRING       </div>
+ENTER
+ENTER
+STRING     <a href="index.html" class="back-link">&larr; Return to Home</a>
+ENTER
+STRING   </div>
+ENTER
+ENTER
+STRING   <!-- FOOTER -->
+ENTER
+STRING   <footer>
+ENTER
+STRING     <p>&copy; Clovermind Music LLC 2026. All Rights Reserved | www.darthcrios.net</p>
+ENTER
+STRING     <div class="socials">
+ENTER
+STRING       <a href="https://www.instagram.com/darthcrios/">Instagram</a> |
+ENTER
+STRING       <a href="https://soundcloud.com/chrisgrehanmusic">SoundCloud</a> |
+ENTER
+STRING       <a href="https://www.youtube.com/@darthcrios">YouTube</a>
+ENTER
+STRING     </div>
+ENTER
+STRING   </footer>
+ENTER
+ENTER
+STRING <script src="scope.js"></script>
+ENTER
+STRING </body>
+ENTER
+STRING </html>
+ENTER
+REM Done - use Cmd+S to save as a new .html file

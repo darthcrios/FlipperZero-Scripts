@@ -1,0 +1,10 @@
+REM Script #14 - Yamaha SEQTRAK Launcher
+REM Flipper Zero Unleashed BadUSB - macOS
+REM Connect Flipper to Mac, then run from Bad USB.
+REM Uses Spotlight to find the installed SEQTRAK app.
+DELAY 1000
+GUI SPACE
+DELAY 700
+STRING SEQTRAK
+DELAY 1200
+ENTER

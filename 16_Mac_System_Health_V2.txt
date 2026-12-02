@@ -1,0 +1,154 @@
+REM 15 - Mac System Health V2 | Flipper Zero Unleashed
+REM macOS / US keyboard layout / unlocked Mac
+REM Creates Desktop/Mac_Health_Reports; no sudo or cleanup
+DELAY 700
+GUI SPACE
+DELAY 700
+STRING Terminal
+DELAY 700
+ENTER
+DELAY 1600
+STRING cat > /tmp/flipper_mac_health_v2.sh <<'FLIPPER_HEALTH_V2_EOF'
+ENTER
+STRING #!/bin/zsh
+ENTER
+STRING # Mac System Health V2 - read-only diagnostics, writes reports only
+ENTER
+STRING set -u
+ENTER
+STRING OUTDIR="$HOME/Desktop/Mac_Health_Reports"
+ENTER
+STRING mkdir -p "$OUTDIR"
+ENTER
+STRING STAMP=$(date '+%Y-%m-%d_%H-%M-%S')
+ENTER
+STRING REPORT="$OUTDIR/Mac_Health_$STAMP.txt"
+ENTER
+STRING HISTORY="$OUTDIR/storage_history.csv"
+ENTER
+STRING {
+ENTER
+STRING  echo '=== MAC SYSTEM HEALTH REPORT V2 ==='
+ENTER
+STRING  echo "Generated: $(date)"
+ENTER
+STRING  echo
+ENTER
+STRING  echo '=== MACOS / HARDWARE ==='
+ENTER
+STRING  sw_vers
+ENTER
+STRING  uname -m
+ENTER
+STRING  sysctl -n machdep.cpu.brand_string 2>/dev/null || system_profiler SPHardwareDataType | grep -E 'Chip:|Model Name:'
+ENTER
+STRING  sysctl -n hw.memsize
+ENTER
+STRING  echo
+ENTER
+STRING  echo '=== APFS CONTAINER / DATA VOLUME ==='
+ENTER
+STRING  df -h /System/Volumes/Data
+ENTER
+STRING  diskutil apfs list | grep -E 'Capacity In Use By Volumes:|Capacity Not Allocated:' | head -n 2
+ENTER
+STRING  echo
+ENTER
+STRING  echo '=== MEMORY PRESSURE ==='
+ENTER
+STRING  memory_pressure
+ENTER
+STRING  echo
+ENTER
+STRING  echo '=== SWAP USAGE ==='
+ENTER
+STRING  sysctl vm.swapusage
+ENTER
+STRING  echo
+ENTER
+STRING  echo '=== TOP MEMORY PROCESSES ==='
+ENTER
+STRING  ps -axo pid,comm,rss,%mem -m | head -n 12
+ENTER
+STRING  echo 'RSS is in KiB; these are approximate process snapshots.'
+ENTER
+STRING  echo
+ENTER
+STRING  echo '=== CPU / PROCESSES (SECOND SAMPLE) ==='
+ENTER
+STRING  top -l 2 -s 2 -o cpu -n 10 | tail -n 18
+ENTER
+STRING  echo
+ENTER
+STRING  echo '=== BATTERY / POWER ==='
+ENTER
+STRING  pmset -g batt
+ENTER
+STRING  system_profiler SPPowerDataType | grep -E 'Cycle Count:|Maximum Capacity:|Condition:|State of Charge' | head -n 12
+ENTER
+STRING  echo
+ENTER
+STRING  echo '=== SSD DEVICE / SMART ==='
+ENTER
+STRING  diskutil info disk0 | grep -E 'Device / Media Name:|Solid State:|SMART Status:|Disk Size:|Protocol:' || true
+ENTER
+STRING  echo 'SMART status may be unavailable on some internal Apple SSDs.'
+ENTER
+STRING  echo
+ENTER
+STRING  echo '=== ICLOUD LOCAL FOOTPRINT (NOT SYNC STATUS) ==='
+ENTER
+STRING  for p in "$HOME/Library/Mobile Documents" "$HOME/Library/CloudStorage"; do
+ENTER
+STRING   if [ -d "$p" ]; then du -sh "$p" 2>/dev/null || true; fi
+ENTER
+STRING  done
+ENTER
+STRING  echo 'Cloud files may remain downloaded. Finder cloud icons show per-file status.'
+ENTER
+STRING  echo 'Do not remove local copies until upload and backup are verified.'
+ENTER
+STRING  echo
+ENTER
+STRING  echo '=== UPTIME / LOAD ==='
+ENTER
+STRING  uptime
+ENTER
+STRING } > "$REPORT" 2>&1
+ENTER
+STRING FREE_KIB=$(df -k /System/Volumes/Data | awk 'NR==2 {print $4}')
+ENTER
+STRING if [ ! -f "$HISTORY" ]; then echo 'timestamp,free_GiB' > "$HISTORY"; fi
+ENTER
+STRING if [[ "$FREE_KIB" == <-> ]]; then
+ENTER
+STRING  FREE_GIB=$(awk -v n="$FREE_KIB" 'BEGIN {printf "%.2f", n/1048576}')
+ENTER
+STRING  echo "$(date '+%Y-%m-%d %H:%M:%S'),$FREE_GIB" >> "$HISTORY"
+ENTER
+STRING  {
+ENTER
+STRING   echo
+ENTER
+STRING   echo '=== STORAGE TREND ==='
+ENTER
+STRING   echo "Current Data-volume available: $FREE_GIB GiB"
+ENTER
+STRING   tail -n 6 "$HISTORY"
+ENTER
+STRING  } >> "$REPORT"
+ENTER
+STRING fi
+ENTER
+STRING open -a TextEdit "$REPORT"
+ENTER
+STRING echo "Report saved: $REPORT"
+ENTER
+STRING echo "History saved: $HISTORY"
+ENTER
+STRING FLIPPER_HEALTH_V2_EOF
+ENTER
+DELAY 500
+STRING /bin/zsh /tmp/flipper_mac_health_v2.sh
+ENTER
+REM Wait for TextEdit report; CPU sampling takes a few seconds

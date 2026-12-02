@@ -1,0 +1,12 @@
+REM 10 - Workflow Launcher
+REM Opens Safari, then Terminal. Adjust delays for your Mac.
+DELAY 1500
+GUI SPACE
+DELAY 1000
+STRING GitHub Desktop
+ENTER
+DELAY 2500
+GUI SPACE
+DELAY 1000
+STRING Sublime Text
+ENTER

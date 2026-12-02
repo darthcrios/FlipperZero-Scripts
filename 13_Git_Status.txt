@@ -1,0 +1,25 @@
+REM 13 - Git Status
+REM Platform: macOS | Firmware: Flipper Zero Unleashed
+REM Purpose: Select a Git project and save a read-only status report.
+REM Requirements: Terminal, Git, unlocked Mac, US keyboard layout.
+REM Output: Desktop/git_status_YYYYMMDD_HHMMSS.txt
+REM No git commit, push, pull, reset, or file modifications.
+
+REM Wait for USB HID connection to settle.
+DELAY 1800
+
+REM Launch Terminal via Spotlight.
+GUI SPACE
+DELAY 900
+STRING Terminal
+ENTER
+DELAY 2800
+
+REM Show a native folder picker; canceling safely stops the command.
+REM The command uses osascript to request a folder from the user.
+REM Git operations are read-only and errors are written to the report.
+REM A selected subfolder is accepted if it is inside a Git repository.
+STRING repo=$(osascript -e 'POSIX path of (choose folder with prompt "Select a Git project folder")' 2>/dev/null); if [ -z "$repo" ]; then echo 'Canceled: no folder selected.'; elif ! git -C "$repo" rev-parse --show-toplevel >/dev/null 2>&1; then echo 'Not a Git repository: '"$repo"; else root=$(git -C "$repo" rev-parse --show-toplevel); report="$HOME/Desktop/git_status_$(date +%Y%m%d_%H%M%S).txt"; { echo '=== GIT STATUS REPORT ==='; date; echo; echo "Repository: $root"; echo; echo '=== BRANCH ==='; git -C "$root" branch --show-current; echo; echo '=== WORKING TREE ==='; git -C "$root" status --short --branch; echo; echo '=== CHANGED FILE SUMMARY ==='; git -C "$root" diff --stat; echo; echo '=== STAGED CHANGES ==='; git -C "$root" diff --cached --stat; echo; echo '=== RECENT COMMITS ==='; git -C "$root" log -5 --oneline; } > "$report" 2>&1; echo "Git report saved: $report"; fi
+ENTER
+
+REM End of script. Inspect the saved report on the Desktop.

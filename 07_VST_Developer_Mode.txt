@@ -1,0 +1,9 @@
+REM 07 - Developer Mode
+REM Opens Visual Studio Code through Spotlight.
+REM Change the app name below if you use another editor.
+DELAY 1500
+GUI SPACE
+DELAY 1000
+STRING Cabbage
+DELAY 500
+ENTER

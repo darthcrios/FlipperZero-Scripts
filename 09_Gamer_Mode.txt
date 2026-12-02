@@ -1,0 +1,9 @@
+REM 09 - Web Development Mode
+REM Opens Terminal. Type your project command manually afterward.
+DELAY 1500
+GUI SPACE
+DELAY 1000
+STRING NVIDIA GeForce NOW
+ENTER
+DELAY 2500
+REM No commands are executed automatically.

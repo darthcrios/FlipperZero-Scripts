@@ -1,0 +1,12 @@
+REM 03 - TextEdit Quick Note
+REM Opens TextEdit and types a sample note.
+DELAY 1500
+GUI SPACE
+DELAY 1000
+STRING Pages
+ENTER
+DELAY 2500
+STRING New Blog Entry CM/DC
+ENTER
+ENTER
+STRING Created with BadUSB.

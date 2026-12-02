@@ -1,0 +1,6 @@
+REM 05 - HID Keyboard Test
+REM Run with a text editor or text field focused.
+DELAY 1500
+STRING Flipper Zero HID Test
+ENTER
+STRING Keyboard automation works!
